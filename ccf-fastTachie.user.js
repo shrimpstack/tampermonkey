@@ -6,8 +6,8 @@
 // @author       shrimp
 // @match        https://ccfolia.com/rooms/*
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=ccfolia.com
-// @updateURL    https://raw.githubusercontent.com/shrimpstack/tampermonkey/main/ccfolia.user.js
-// @downloadURL  https://raw.githubusercontent.com/shrimpstack/tampermonkey/main/ccfolia.user.js
+// @updateURL    https://raw.githubusercontent.com/shrimpstack/tampermonkey/main/ccf-fastTachie.user.js
+// @downloadURL  https://raw.githubusercontent.com/shrimpstack/tampermonkey/main/ccf-fastTachie.user.js
 // @grant        none
 // ==/UserScript==
 
