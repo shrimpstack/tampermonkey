@@ -1,11 +1,13 @@
 // ==UserScript==
 // @name         ccf-立繪快捷輸入
 // @namespace    http://tampermonkey.net/
-// @version      v1.1
+// @version      1.1.0
 // @description  在對話框輸入@時，顯示立繪快速預覽
 // @author       shrimp
 // @match        https://ccfolia.com/rooms/*
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=ccfolia.com
+// @updateURL    https://github.com/shrimpstack/tampermonkey/raw/refs/heads/main/ccf-fastTachie.user.js
+// @downloadURL  https://github.com/shrimpstack/tampermonkey/raw/refs/heads/main/ccf-fastTachie.user.js
 // @grant        none
 // ==/UserScript==
 
