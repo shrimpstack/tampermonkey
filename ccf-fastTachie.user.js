@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ccf-立繪快捷輸入
 // @namespace    http://tampermonkey.net/
-// @version      1.1.1
+// @version      1.1.2
 // @description  在對話框輸入@時，顯示立繪快速預覽
 // @author       shrimp
 // @match        https://ccfolia.com/rooms/*
@@ -129,6 +129,8 @@
         display: none;
       }
       #tachie_preview {
+        min-width: 0;
+        min-height: 0;
         width: 100%;
         height: 100%;
         object-fit: contain;
