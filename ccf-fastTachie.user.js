@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ccf-立繪快捷輸入
 // @namespace    http://tampermonkey.net/
-// @version      1.1.0
+// @version      1.1.1
 // @description  在對話框輸入@時，顯示立繪快速預覽
 // @author       shrimp
 // @match        https://ccfolia.com/rooms/*
