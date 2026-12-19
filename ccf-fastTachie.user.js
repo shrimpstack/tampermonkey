@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ccf-立繪快捷輸入
 // @namespace    http://tampermonkey.net/
-// @version      1.1.2
+// @version      1.1.3
 // @description  在對話框輸入@時，顯示立繪快速預覽
 // @author       shrimp
 // @match        https://ccfolia.com/rooms/*
@@ -225,7 +225,6 @@
     if(target_row) {
       bottom_input.focus();
       setTimeout(() => {
-        console.log(target_row);
         let label = target_row.innerText.replace(/^\@/, "");
         set_bottom_input(bottom_input.value + label);
       }, 0);
@@ -246,6 +245,7 @@
   /* -------- 更新列表內選項 -------- */
   function update_tachie_namelist() {
     tachie_menu.namelist.innerHTML = "";
+    update_tachie_preview();
     let cur_chat = get_cur_character();
     if(!cur_chat) tachie_menu.namelist.innerText = "目前無角色";
     if(cur_chat.faces.length == 0) tachie_menu.namelist.innerText = "此角色沒有\n可切換的立繪";
