@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ccf-立繪快捷輸入
 // @namespace    http://tampermonkey.net/
-// @version      1.1.4
+// @version      1.1.5
 // @description  在對話框輸入@時，顯示立繪快速預覽
 // @author       shrimp
 // @match        https://ccfolia.com/rooms/*
@@ -18,7 +18,7 @@
   let bottom_input = null;
   let commands = null;
   async function init_get_main_el() {
-    bottom_input = document.getElementById("downshift-:rq:-input");
+    bottom_input = document.getElementById("downshift-:rs:-input");
     if(bottom_input) {
       let bottom_input_holder = bottom_input.parentElement;
       commands = [...bottom_input_holder.parentElement.children].find(
