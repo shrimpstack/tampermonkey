@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ccf-立繪快捷輸入
 // @namespace    http://tampermonkey.net/
-// @version      1.1.3
+// @version      1.1.4
 // @description  在對話框輸入@時，顯示立繪快速預覽
 // @author       shrimp
 // @match        https://ccfolia.com/rooms/*
@@ -178,10 +178,8 @@
           update_tachie_preview();
           return -1;
         }
-        val = +val;
-        if(!isFinite(val)) val = 0;
-        while(val < 0) val += count;
-        val %= count;
+        if(!isFinite(+val)) val = 0;
+        val = ((+val % count) + count) % count;
         tachie_menu.namelist.active_row?.classList.remove("active");
         let target_row = tachie_menu.namelist.rows[val];
         target_row?.classList.add("active");
@@ -245,22 +243,23 @@
   /* -------- 更新列表內選項 -------- */
   function update_tachie_namelist() {
     tachie_menu.namelist.innerHTML = "";
-    update_tachie_preview();
     let cur_chat = get_cur_character();
     if(!cur_chat) tachie_menu.namelist.innerText = "目前無角色";
-    if(cur_chat.faces.length == 0) tachie_menu.namelist.innerText = "此角色沒有\n可切換的立繪";
-    cur_chat.faces.forEach(face => {
-      let face_row = document.createElement("div");
-      face_row.classList.add("face_row");
-      face_row.innerText = face.label;
-      face_row.iconUrl = face.iconUrl;
-      face_row.setAttribute("tabindex", "0");
-      face_row.addEventListener("mouseenter", () => {
-        tachie_menu.namelist.active_row = face_row;
+    else if(cur_chat.faces.length == 0) tachie_menu.namelist.innerText = "此角色沒有\n可切換的立繪";
+    else {
+      cur_chat.faces.forEach(face => {
+        let face_row = document.createElement("div");
+        face_row.classList.add("face_row");
+        face_row.innerText = face.label;
+        face_row.iconUrl = face.iconUrl;
+        face_row.setAttribute("tabindex", "0");
+        face_row.addEventListener("mouseenter", () => {
+          tachie_menu.namelist.active_row = face_row;
+        });
+        face_row.addEventListener("click", selected_tachie);
+        tachie_menu.namelist.append(face_row);
       });
-      face_row.addEventListener("click", selected_tachie);
-      tachie_menu.namelist.append(face_row);
-    });
+    }
     tachie_menu.namelist.index = 0;
   }
   /* -------- 更新預覽 -------- */
